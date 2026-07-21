@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_cors import CORS
+import os
 
 from extensions import db
 from config import Config
@@ -42,6 +43,17 @@ def create_app():
         return {
             "message": "Faiz Travels Backend Running Successfully 🚖"
         }
+
+    # -------------------------
+    # Debug Environment Variables
+    # -------------------------
+
+    print("=" * 50)
+    print("DB_HOST =", os.getenv("DB_HOST"))
+    print("DB_PORT =", os.getenv("DB_PORT"))
+    print("DB_NAME =", os.getenv("DB_NAME"))
+    print("DB_USER =", os.getenv("DB_USER"))
+    print("=" * 50)
 
     # -------------------------
     # Create Tables
